@@ -28,7 +28,7 @@ def test_make_source_hashes_normalizes_and_validates():
 def test_candidates_rank_only_lexical_overlap():
     sources = [
         {'id': 'S-a', 'title': 'A', 'text': 'refund policy 30 days', 'published': '', 'sha256': 'a'},
-        {'id': 'S-b', 'title': 'B', 'text': 'delivery policy', 'published': '', 'sha256': 'b'},
+        {'id': 'S-b', 'title': 'B', 'text': 'delivery timetable', 'published': '', 'sha256': 'b'},
     ]
     rows = candidates('refund policy', sources)
     assert rows[0]['source_id'] == 'S-a'

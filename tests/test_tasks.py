@@ -88,7 +88,8 @@ def test_manual_verdict_and_exports(workspace, seeded_case):
 def test_duplicate_source_is_rejected(workspace, seeded_case):
     source = seeded_case['data']['sources'][0]
     with pytest.raises(DomainError, match='同样正文'):
-        workspace.service.add_source(seeded_case['id'], seeded_case['revision'], 'Copy', source['text'])
+        workspace.service.add_source(seeded_case['id'], seeded_case['revision'], 'Copy', source['text'],
+                                     'https://example.invalid/copy', '2026-01-01')
 
 
 def test_confirmation_get_page_is_readable(workspace, seeded_case):
