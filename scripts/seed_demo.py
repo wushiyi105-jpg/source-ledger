@@ -1,15 +1,15 @@
 import json
+import os
 import shutil
 from pathlib import Path
 
-from source_ledger.adapters.model import MockModel
 from source_ledger.app.model_tasks import fingerprint
 from source_ledger.app.service import Service
 from source_ledger.config import Settings
 from source_ledger.iface.shared import Workspace
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'artifacts'
+ARTIFACTS = Path(os.environ.get('SOURCE_LEDGER_ARTIFACTS', ROOT / 'artifacts')).resolve()
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
         if path.exists():
             path.unlink()
     shutil.rmtree(ARTIFACTS / 'ui', ignore_errors=True)
-    ctx = Workspace(Settings(ARTIFACTS, ''), Service, MockModel())
+    ctx = Workspace(Settings(ARTIFACTS, ''), Service)
     ctx.store.save_config({
         'base_url': 'http://127.0.0.1:8766/v1', 'model': 'mock-model',
         'cipher': ctx.secrets.encrypt('sk-mock'), 'hint': '••••mock', 'verified': False,

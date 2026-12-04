@@ -80,6 +80,10 @@ jobs:
           exit 1
       - name: Capture four-width pages
         run: SOURCE_LEDGER_BASE=http://127.0.0.1:8045 uv run --locked python scripts/capture_ui.py
+      - name: Browser end-to-end create, confirm, edit and download
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: SOURCE_LEDGER_BASE=http://127.0.0.1:8045 uv run --locked python scripts/e2e_ui.py
       - name: Stop helpers
         if: always()
         run: |
