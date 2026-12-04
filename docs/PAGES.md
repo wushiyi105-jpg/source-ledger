@@ -1,0 +1,22 @@
+# Pages
+
+- `/` landing: product purpose and entry points.
+- `/app` dashboard: case, claim, source and reviewed counts.
+- `/app/cases` searchable investigation list.
+- `/app/cases/new` create claims and a question.
+- `/app/cases/{id}` claim rail, source reader with line numbers, human verdict form, candidate matches.
+- `/app/cases/{id}/sources/new` paste text or upload UTF-8 text/Markdown with URL/date metadata.
+- `/app/cases/{id}/matrix` claim × source conflict matrix with cited cells.
+- `/app/cases/{id}/export` Markdown/JSON/CSV export.
+- `/app/assistant` choose case, goal and evidence scope.
+- `/app/assistant/confirm/{token}` destination, scope, source blocks and explicit send confirmation.
+- `/app/tasks` model task list.
+- `/app/tasks/{id}` task state, calls, checkpoint, result, resume/cancel/reconfirm.
+- `/app/results` result list.
+- `/app/results/{id}` evidence-linked reports and editable generated section.
+- `/app/results/{id}/evidence/{evidence_id}` frozen evidence block.
+- `/app/results/{id}/export` Markdown/JSON export.
+- `/app/settings/ai` BYOK endpoint, model, encrypted key, connection test.
+- `/app/settings` local data path.
+- `/app/me` local profile and export preference.
+- `/help` boundaries and operating notes.
