@@ -161,10 +161,16 @@ def export_result(record):
         report = data['reports'][key]
         lines += ['## ' + title, '', report['summary'], '']
         for item in report['items']:
-            lines += ['### ' + item['title'], '', item['body'], '']
+            lines += ['### ' + item['title'], '', '- 状态：' + (item['status'] or 'unknown'),
+                      '', item['body'], '']
             for ref in item['refs']:
                 evidence = data['evidence'][ref]
-                lines += ['- 依据 ' + ref + '：' + evidence['label']]
+                source = evidence.get('source') if isinstance(evidence.get('source'), dict) else {}
+                detail = ''
+                if source:
+                    detail = ' / ' + source.get('id', '') + ' L' + str(source.get('start_line', '')) + '–' + str(source.get('end_line', ''))
+                    detail += ' / SHA ' + str(source.get('sha256', ''))[:12]
+                lines += ['- 依据 ' + ref + '：' + evidence['label'] + detail]
             for ref in item['unverified']:
                 lines += ['- 待核实引用：' + ref]
         lines += ['- 未知项：' + str(x) for x in report['unknowns']]

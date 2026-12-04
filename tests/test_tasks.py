@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from source_ledger.app.model_tasks import fingerprint
+from source_ledger.app.model_tasks import export_result, fingerprint
 from source_ledger.domain.errors import Conflict, DomainError
 from source_ledger.iface.web import create_app
 
@@ -90,6 +90,35 @@ def test_duplicate_source_is_rejected(workspace, seeded_case):
     with pytest.raises(DomainError, match='同样正文'):
         workspace.service.add_source(seeded_case['id'], seeded_case['revision'], 'Copy', source['text'],
                                      'https://example.invalid/copy', '2026-01-01')
+
+
+def test_result_markdown_keeps_status_and_line_citations():
+    data = {
+        'subject_id': 'case-1', 'subject_revision': 3,
+        'reports': {
+            key: {'summary': key + ' summary', 'items': [], 'unknowns': []}
+            for key in ('judge', 'explain', 'generate')
+        },
+        'evidence': {
+            'S-a:1-2': {
+                'label': 'Source A · L1–2',
+                'source': {'id': 'S-a', 'sha256': 'a' * 64, 'start_line': 1, 'end_line': 2},
+            },
+        },
+        'evaluations': [],
+    }
+    data['reports']['judge']['items'] = [{
+        'title': 'C-001 · archive retention', 'body': 'Archive supports 30 days.',
+        'refs': ['S-a:1-2'], 'unverified': ['S-missing:1-2'], 'status': status,
+    } for status in ('supported', 'contradicted', 'mixed', 'unknown')]
+    text = export_result({'title': 'Fact check', 'data': data})
+    for status in ('supported', 'contradicted', 'mixed', 'unknown'):
+        assert '- 状态：' + status in text
+    assert text.count('- 状态：') == 4
+    assert 'C-001 · archive retention' in text
+    assert 'S-a L1–2' in text
+    assert 'SHA aaaaaaaaaaaa' in text
+    assert '待核实引用：S-missing:1-2' in text
 
 
 def test_confirmation_get_page_is_readable(workspace, seeded_case):
