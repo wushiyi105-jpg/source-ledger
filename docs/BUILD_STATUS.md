@@ -27,8 +27,8 @@
 - 本地空库 `upgrade → downgrade → upgrade` 通过；`uv build` 的 wheel 含模板、CSS、迁移和版本脚本。
 - 本地 seed：case `case_439909ecba2d42`、task `task_04ec180335f84b`、result `result_task_04ec180335f84b`、pending confirmation `confirmation_4aa193ae2abb41`；task done、5 次模型调用。
 - 本地真实 Uvicorn + 合成 OpenAI-compatible 服务 + Playwright 抓 18 页 × 四档 = 72 张；`artifacts/ui-flow.json` 72 条，bad 0。
-- CI 跑 Python 3.10/3.12 的 Ruff、Alembic 空库升级/回滚/再升级、pytest，以及独立 UI job 的合成 OpenAI-compatible HTTP 服务 + 真实 Uvicorn/Playwright。
-- 远端 CI 结果待回写。
+- 远端 `wushiyi105-jpg/source-ledger`，分支 `codex/initial-build`；CI `47313951259` 三 job success：Python 3.10/3.12 各 19 passed，UI 72 页 bad 0。
+- 首次 CI `47313606474` 因两处测试夹具失败：候选矩阵测试把共同词 `policy` 当作不匹配、重复来源测试漏传 URL/发布日期；修正提交 `837550f` 后第二次 CI 通过。
 
 ## 历史
 
